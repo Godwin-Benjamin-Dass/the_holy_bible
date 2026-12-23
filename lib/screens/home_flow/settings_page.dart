@@ -124,11 +124,27 @@ class _SettingsPageState extends State<SettingsPage> {
               child: ListTile(
                 leading: const Icon(Icons.menu_book_outlined),
                 title: const Text(
-                  "Scripture Source",
+                  "Scripture Source (English)",
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
                 subtitle: const Text(
-                  "All Bible verses are from the King James Version (KJV).",
+                  "King James Version (KJV).",
+                  style: TextStyle(fontSize: 14),
+                ),
+              ),
+            ),
+            Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: ListTile(
+                leading: const Icon(Icons.menu_book_outlined),
+                title: const Text(
+                  "Scripture Source (Tamil)",
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                subtitle: const Text(
+                  "Bible society of India (BSI).",
                   style: TextStyle(fontSize: 14),
                 ),
               ),

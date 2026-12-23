@@ -224,7 +224,14 @@ class _VersePageState extends State<VersePage> {
             },
             child: Provider.of<ThemeProvider>(context, listen: true).showAppbar
                 ? buildCustomAppBar(context, _key, widget.book)
-                : const SizedBox.shrink(key: ValueKey('empty-appbar')),
+                : CircleAvatar(
+                    child: IconButton(
+                        onPressed: () {
+                          Provider.of<ThemeProvider>(context, listen: false)
+                              .toggleAppBar = true;
+                        },
+                        icon: Icon(Icons.arrow_downward)),
+                  ),
           ),
         ),
       ),
@@ -947,14 +954,7 @@ class _VersePageState extends State<VersePage> {
                     child: Tooltip(
                         message: getFormattedBookName(theme, widget.book),
                         child: InkWell(
-                          onTap: () {
-                            if (widget.isFromnotes == false)
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (_) =>
-                                          ChaptersPage(book: widget.book)));
-                          },
+                          onTap: () => _key.currentState!.openDrawer(),
                           child: AutoSizeText(
                             getFormattedBookName(theme, widget.book),
                             maxLines: 2,
@@ -968,11 +968,15 @@ class _VersePageState extends State<VersePage> {
                   Spacer(),
                   if (widget.isFromnotes == false)
                     IconButton(
-                        onPressed: () => _key.currentState!.openDrawer(),
-                        icon: Icon(
-                          Icons.view_list,
-                          size: 30,
-                        )),
+                        onPressed: () {
+                          if (widget.isFromnotes == false)
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) =>
+                                        ChaptersPage(book: widget.book)));
+                        },
+                        icon: Icon(Icons.view_compact, size: 30)),
                   if (widget.isFromnotes == false)
                     IconButton(
                         onPressed: () => previousChapter(),

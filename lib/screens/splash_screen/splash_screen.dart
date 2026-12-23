@@ -69,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen>
             ScaleTransition(
               scale: _scaleAnimation,
               child: Image.asset(
-                "assets/app_logo_.png",
+                "assets/app_logo.png",
                 width: 120,
               ),
             ),
